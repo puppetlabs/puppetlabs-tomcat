@@ -5,6 +5,48 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/) and this project adheres to [Semantic Versioning](http://semver.org).
 
+## [v8.2.0](https://github.com/puppetlabs/puppetlabs-tomcat/tree/v8.2.0) - 2026-10-27
+
+[Full Changelog](https://github.com/puppetlabs/puppetlabs-tomcat/compare/v8.1.0...v8.2.0)
+
+### Added
+
+- (MODULES-11996) Allow puppet/archive 9.x [#595](https://github.com/puppetlabs/puppetlabs-tomcat/pull/595) ([imaqsood](https://github.com/imaqsood))
+
+## [v8.1.0](https://github.com/puppetlabs/puppetlabs-tomcat/tree/v8.1.0) - 2026-09-03
+
+[Full Changelog](https://github.com/puppetlabs/puppetlabs-tomcat/compare/v8.0.0...v8.1.0)
+
+### Added
+
+- fix(MODULES-11727): Add puppet 9 support in puppetlabs-tomcat [#587](https://github.com/puppetlabs/puppetlabs-tomcat/pull/587) ([SugatD](https://github.com/SugatD))
+
+## [v8.0.0](https://github.com/puppetlabs/puppetlabs-tomcat/tree/v8.0.0) - 2026-08-11
+
+[Full Changelog](https://github.com/puppetlabs/puppetlabs-tomcat/compare/v7.4.0...v8.0.0)
+
+### Changed
+
+- (CAT-2396) Prepare module for Puppetcore / Drop Support for Puppet 7 [#580](https://github.com/puppetlabs/puppetlabs-tomcat/pull/580) ([david22swan](https://github.com/david22swan))
+
+### Other
+
+- (MODULES-11840) Allow puppetlabs/stdlib 10.x [#584](https://github.com/puppetlabs/puppetlabs-tomcat/pull/584) ([imaqsood](https://github.com/imaqsood))
+- Update link for contributing documentation [#583](https://github.com/puppetlabs/puppetlabs-tomcat/pull/583) ([jst-cyr](https://github.com/jst-cyr))
+- (CAT-2296) Update github runner image to ubuntu-24.04 [#579](https://github.com/puppetlabs/puppetlabs-tomcat/pull/579) ([shubhamshinde360](https://github.com/shubhamshinde360))
+
+## [v7.4.0](https://github.com/puppetlabs/puppetlabs-tomcat/tree/v7.4.0) - 2024-12-16
+
+[Full Changelog](https://github.com/puppetlabs/puppetlabs-tomcat/compare/v7.3.0...v7.4.0)
+
+### Added
+
+- (CAT-2101) Add support for Debian-12 [#571](https://github.com/puppetlabs/puppetlabs-tomcat/pull/571) ([skyamgarp](https://github.com/skyamgarp))
+
+### Fixed
+
+- (CAT-2158) Upgrade rexml to address CVE-2024-49761 [#573](https://github.com/puppetlabs/puppetlabs-tomcat/pull/573) ([amitkarsale](https://github.com/amitkarsale))
+
 ## [v7.3.0](https://github.com/puppetlabs/puppetlabs-tomcat/tree/v7.3.0) - 2024-10-10
 
 [Full Changelog](https://github.com/puppetlabs/puppetlabs-tomcat/compare/v7.2.0...v7.3.0)
@@ -152,7 +194,6 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/) a
 ### Added
 
 - pdksync - (feat) - Add support for Puppet 7 [#422](https://github.com/puppetlabs/puppetlabs-tomcat/pull/422) ([daianamezdrea](https://github.com/daianamezdrea))
-- Refactor valve types [#415](https://github.com/puppetlabs/puppetlabs-tomcat/pull/415) ([h-haaks](https://github.com/h-haaks))
 
 ### Fixed
 

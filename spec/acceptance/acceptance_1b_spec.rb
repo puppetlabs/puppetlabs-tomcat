@@ -18,6 +18,8 @@ describe 'Acceptance case one', unless: stop_test do
 
       if os[:release].start_with?('9')
         "/usr/lib/jvm/java-8-openjdk-#{architecture}"
+      elsif os[:release].start_with?('12')
+        "/usr/lib/jvm/java-17-openjdk-#{architecture}"
       else
         "/usr/lib/jvm/java-11-openjdk-#{architecture}"
       end
@@ -28,7 +30,11 @@ describe 'Acceptance case one', unless: stop_test do
     end
   end
 
-  let(:daemon_version) { '1.4.0' }
+  # NOTE: If tests fail manually apply the below manifest to debug.
+  # If it then shows an error regarding the commons-daemon-<daemon_version>-native-src
+  #   update the daemon_version variable below to match the version found by navigating to
+  #   /opt/apache-tomcat/bin/ and checking the shipped version of commons-daemon-native-src.
+  let(:daemon_version) { '1.6.1' }
 
   context 'Initial install Tomcat and verification' do
     it 'applies the manifest without error' do

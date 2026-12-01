@@ -21,7 +21,7 @@ RSpec.configure do |c|
   c.before :suite do
     LitmusHelper.instance.run_shell('puppet module install puppetlabs-java')
     if os[:family] == 'redhat' && os[:release].to_i < 8
-      LitmusHelper.instance.run_shell('puppet module install puppet-epel')
+      LitmusHelper.instance.run_shell('puppet module install puppet-epel --version 5.0.0')
       pp = <<-PUPPETCODE
       # needed by tests
       package { 'curl':
@@ -40,8 +40,8 @@ RSpec.configure do |c|
       PUPPETCODE
       LitmusHelper.instance.apply_manifest(pp)
 
-      LitmusHelper.instance.run_shell('yum update -y')
-      LitmusHelper.instance.run_shell('yum install -y crontabs tar wget openssl iproute which initscripts nss gcc')
+      LitmusHelper.instance.run_shell("yum update -y --disablerepo='puppet*-nightly'")
+      LitmusHelper.instance.run_shell("yum install -y --disablerepo='puppet*-nightly' crontabs tar wget openssl iproute which initscripts nss gcc")
     elsif os[:family] == 'redhat' && os[:release].to_i >= 8
       LitmusHelper.instance.run_shell('yum update -y || true')
       LitmusHelper.instance.run_shell('yum install make gcc -y')
@@ -61,12 +61,12 @@ def latest_tomcat_tarball_url(version)
   require 'net/http'
   page = Net::HTTP.get(URI("https://tomcat.apache.org/download-#{version}0.cgi"))
 
-  url = ((match = page.match(%r{https?://.*?apache-tomcat-(.{4,9}).tar.gz})) && match[0])
+  url = (match = page.match(%r{https?://.*?apache-tomcat-(.{4,9}).tar.gz})) && match[0]
   return url if url
 
-  mirror_url = ((match = page.match(%r{<strong>(https?://.*?)/</strong>})) && match[1])
+  mirror_url = (match = page.match(%r{<strong>(https?://.*?)/</strong>})) && match[1]
   page = Net::HTTP.get(URI("#{mirror_url}/tomcat/tomcat-#{version}/"))
-  latest_version = ((match = page.match(%r{href="v(.{4,9})/"})) && match[1])
+  latest_version = (match = page.match(%r{href="v(.{4,9})/"})) && match[1]
 
   "#{mirror_url}/tomcat/tomcat-#{version}/v#{latest_version}/bin/apache-tomcat-#{latest_version}.tar.gz"
 end
